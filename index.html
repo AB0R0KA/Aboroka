@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aboroka Archive</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            color: #d0d3dd;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(178, 178, 178, 178) 0%, transparent 5%),
+                radial-gradient(circle at 90% 80%, rgba(178, 178, 178, 178) 0%, transparent 5%),
+                radial-gradient(circle at 50% 50%, rgba(178, 178, 178, 178) 0%, transparent 3%);
+            pointer-events: none;
+            filter: blur(50px);
+            opacity: 96;
+            animation: bgFloat 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgFloat {
+            0% { transform: translate(20, 20) scale(1); }
+            25% { transform: translate(-3%, 4%) scale(0.08); }
+            50% { transform: translate(3%, -3%) scale(5.92); }
+            75% { transform: translate(-2%, -4%) scale(5.05); }
+            100% { transform: translate(1%, 6%) scale(22.98); }
+        }
+
+        .bg-squares {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 1;
+        }
+
+        .bg-squares::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 70px 70px;
+            animation: gridMove 35s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(70px, 70px); }
+        }
+
+        .bg-circles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+            filter: blur(1px);
+        }
+
+        .bg-circles::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(201, 178, 124, 0.07) 0%, transparent 80px),
+                radial-gradient(circle at 80% 70%, rgba(201, 178, 124, 0.06) 0%, transparent 90px),
+                radial-gradient(circle at 40% 80%, rgba(201, 178, 124, 0.05) 0%, transparent 70px),
+                radial-gradient(circle at 60% 20%, rgba(201, 178, 124, 0.04) 0%, transparent 100px),
+                radial-gradient(circle at 10% 60%, rgba(201, 178, 124, 0.03) 0%, transparent 60px),
+                radial-gradient(circle at 90% 40%, rgba(201, 178, 124, 0.03) 0%, transparent 60px);
+            animation: circlesFloat 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes circlesFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-2%, 3%) rotate(2deg); }
+            66% { transform: translate(2%, -2%) rotate(-2deg); }
+            100% { transform: translate(-1%, 1%) rotate(1deg); }
+        }
+
+        .entrance-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+            opacity: 1;
+            visibility: visible;
+            cursor: pointer;
+        }
+
+        .entrance-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .entrance-content {
+            text-align: center;
+            animation: fadeInUp 1.5s ease forwards;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .entrance-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: #e8eaf0;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(201, 178, 124, 0.15);
+        }
+
+        .entrance-title span {
+            color: #c9b27c;
+            text-shadow: 0 0 40px rgba(201, 178, 124, 0.3), 0 0 80px rgba(201, 178, 124, 0.1);
+        }
+
+        .entrance-sub {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 12px;
+            color: #6f768e;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .entrance-line {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9b27c, transparent);
+            margin: 0 auto 2.5rem;
+            box-shadow: 0 0 20px rgba(201, 178, 124, 0.2);
+        }
+
+        .entrance-btn {
+            background: transparent;
+            border: 1px solid #c9b27c;
+            color: #c9b27c;
+            padding: 0.8rem 3.5rem;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: rgba(201, 178, 124, 0.03);
+            box-shadow: 0 0 30px rgba(201, 178, 124, 0.05);
+        }
+
+        .entrance-btn:hover {
+            background: #c9b27c;
+            color: #0a0a0a;
+            box-shadow: 0 0 60px rgba(201, 178, 124, 0.25);
+        }
+
+        .entrance-year {
+            position: absolute;
+            bottom: 3rem;
+            font-size: 0.8rem;
+            color: #2a2a2a;
+            letter-spacing: 3px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 100%;
+            background: transparent;
+            padding: 2.8rem 4rem 3rem;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 2.8rem;
+        }
+
+        .logo-text {
+            font-size: 2.4rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #e8eaf0;
+        }
+        .logo-text span {
+            font-weight: 600;
+            color: #c9b27c;
+            text-shadow: 0 0 30px rgba(201, 178, 124, 0.15);
+        }
+
+        .social-section {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            padding: 1.5rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .social-link {
+            color: #6f768e;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .social-link span {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .social-link.discord:hover {
+            color: #7289da;
+            text-shadow: 0 0 40px rgba(114, 137, 218, 0.3);
+        }
+
+        .social-link.telegram:hover {
+            color: #0088cc;
+            text-shadow: 0 0 40px rgba(0, 136, 204, 0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            color: #e8eaf0;
+            border-right: 4px solid #c9b27c;
+            padding-right: 1.5rem;
+            margin: 3rem 0 2.2rem 0;
+            text-shadow: 0 0 20px rgba(201, 178, 124, 0.05);
+        }
+        .section-title strong {
+            font-weight: 600;
+            color: #c9b27c;
+            text-shadow: 0 0 30px rgba(201, 178, 124, 0.15);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .car-item {
+            background: rgba(17, 17, 17, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 1.2rem;
+            padding: 1.6rem 1.2rem 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            will-change: transform;
+        }
+        .car-item:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(201, 178, 124, 0.3);
+            background: rgba(24, 24, 24, 0.9);
+            box-shadow: 0 24px 60px -8px rgba(0, 0, 0, 0.8), 0 0 40px rgba(201, 178, 124, 0.03);
+        }
+
+        .car-item::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(201, 178, 124, 0.05) 0%, transparent 80%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: blur(12px);
+        }
+        .car-item:hover::after {
+            opacity: 1;
+        }
+
+        .car-thumb {
+            width: 100%;
+            height: 150px;
+            background: rgba(10, 10, 10, 0.5);
+            border-radius: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            color: #4a526b;
+            font-size: 2.8rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .car-item:hover .car-thumb {
+            border-color: rgba(201, 178, 124, 0.2);
+            box-shadow: 0 0 40px rgba(201, 178, 124, 0.03);
+        }
+
+        .car-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 0.8rem;
+        }
+
+        .car-item h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #e8eaf0;
+            margin-bottom: 0.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        .car-date {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: #6f768e;
+            background: rgba(10, 10, 10, 0.5);
+            padding: 0.25rem 1.2rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin: 0.4rem 0 1.2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn-sm {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #d0d3dd;
+            padding: 0.5rem 2rem;
+            border-radius: 2.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            max-width: 170px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-sm:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: #c9b27c;
+            color: #e8eaf0;
+            box-shadow: 0 0 30px rgba(201, 178, 124, 0.05);
+        }
+
+        .footer {
+            margin-top: 4.5rem;
+            padding-top: 2.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #4a4a5a;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+        .footer .copy {
+            color: #6a6a7a;
+        }
+        .footer .copy strong {
+            font-weight: 500;
+            color: #c9b27c;
+        }
+
+        .glow-text {
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(201, 178, 124, 0.05); }
+            50% { text-shadow: 0 0 40px rgba(201, 178, 124, 0.15), 0 0 80px rgba(201, 178, 124, 0.05); }
+        }
+
+        @media (max-width: 992px) {
+            .container { padding: 2rem; }
+            .cars-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+            .entrance-title { font-size: 3rem; }
+            .entrance-sub { font-size: 1.2rem; letter-spacing: 8px; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .header { flex-direction: column; align-items: stretch; gap: 1.2rem; }
+            .cars-grid { grid-template-columns: 1fr 1fr; }
+            .social-section { gap: 1.5rem; flex-wrap: wrap; }
+            .footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+            .entrance-title { font-size: 2.2rem; letter-spacing: 4px; }
+            .entrance-sub { font-size: 1rem; letter-spacing: 4px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 1rem; }
+            .cars-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.5rem; }
+            .entrance-title { font-size: 1.6rem; letter-spacing: 3px; }
+            .entrance-sub { font-size: 0.8rem; letter-spacing: 3px; }
+            .entrance-btn { padding: 0.6rem 2rem; font-size: 0.75rem; }
+            .social-link { font-size: 1.4rem; }
+            .social-link span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-squares"></div>
+    <div class="bg-circles"></div>
+
+    <div class="entrance-overlay" id="entranceOverlay">
+        <div class="entrance-content">
+            <div class="entrance-title"><span>WELCOME</span></div>
+            <div class="entrance-sub">ARCHIVE WEBSITE</div>
+            <div class="entrance-line"></div>
+            <button class="entrance-btn" id="enterBtn">Enter</button>
+        </div>
+        <div class="entrance-year">EST. 2026</div>
+    </div>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo-text"><span>ABOROKA</span></div>
+        </header>
+
+        <div class="social-section">
+            <a href="https://discord.gg/QF48mgYEqy" target="_blank" class="social-link discord">
+                <i class="fab fa-discord"></i>
+                <span>LONE</span>
+            </a>
+            <a href="https://discord.gg/5YMUuR3NCB" target="_blank" class="social-link discord">
+                <i class="fab fa-discord"></i>
+                <span>وضح</span>
+            </a>
+            <a href="https://t.me/arrshefAboroka" target="_blank" class="social-link telegram">
+                <i class="fab fa-telegram"></i>
+                <span>AborokaArchive</span>
+            </a>
+        </div>
+
+        <div class="section-title">Assetto Corsa <strong>Maps</strong></div>
+        <div class="cars-grid">
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="map1.png" alt="Aboroka Banban" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>M1</span>';" />
+                </div>
+                <h3>Aboroka Banban</h3>
+                <div class="car-date">7/2/2026</div>
+                <a href="https://www.mediafire.com/file/zc45qqcyavbf7rw/aboroka_bnban.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="map2.png" alt="ROKA&UFA DREAM 3KS" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>M2</span>';" />
+                </div>
+                <h3>ROKA&UFA DREAM 3KS</h3>
+                <div class="car-date">6/22/2026</div>
+                <a href="https://www.mediafire.com/file/jyqeao2gpdz27gv/%23UFA_Dream.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="map3.png" alt="Aboroka ALMJAHDEN" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>M3</span>';" />
+                </div>
+                <h3>Aboroka ALMJAHDEN</h3>
+                <div class="car-date">22/04/2024</div>
+                <a href="https://www.mediafire.com/file/mokgk2dan7d6699/aboroka_jubailroad.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="map4.png" alt="Aboroka Photoshow" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>M4</span>';" />
+                </div>
+                <h3>Aboroka Photoshow</h3>
+                <div class="car-date">03/06/2020</div>
+                <a href="https://www.mediafire.com/file/uc5b282bhxgy4u7/Aboroka_Photoshow.rar/file" class="btn-sm">Download</a>
+            </div>
+        </div>
+
+        <div class="section-title">Assetto Corsa <strong>Cars</strong></div>
+        <div class="cars-grid">
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="ac1.png" alt="Aboroka land 1998 G" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>C1</span>';" />
+                </div>
+                <h3>Aboroka land 1998 G</h3>
+                <div class="car-date">08/02/2023</div>
+                <a href="https://www.mediafire.com/file/yiz0rj79fhxod7r/roka_land_cruiser98.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="ac2.gif" alt="ABOROKA-sghh Caprice 2007" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>C2</span>';" />
+                </div>
+                <h3>ABOROKA-sghh Caprice 2007</h3>
+                <div class="car-date">08/09/2025</div>
+                <a href="https://www.mediafire.com/file/ot7ahff9lng1bn2/sghh_caprice_2007.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="ac3.png" alt="Aboroka corolla 2006" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>C3</span>';" />
+                </div>
+                <h3>Aboroka corolla 2006</h3>
+                <div class="car-date">03/11/2021</div>
+                <a href="https://www.mediafire.com/file/k0s0zv14lshddsz/roka_toyota_corolla_2006.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="ac4.png" alt="Aboroka Caprice 2015 ss" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>C4</span>';" />
+                </div>
+                <h3>Aboroka Caprice 2015 ss</h3>
+                <div class="car-date">12/01/2021</div>
+                <a href="https://www.mediafire.com/file/santig0u3cytxiq/roka_caprice_ss15.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="ac5.png" alt="Aboroka Sierra 1992" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>C5</span>';" />
+                </div>
+                <h3>Aboroka Sierra 1992</h3>
+                <div class="car-date">08/09/2020</div>
+                <a href="https://www.mediafire.com/file/wn2ek0hsce2p498/roka_gmc_sierra1992.rar/file" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="ac6.png" alt="Aboroka corolla 1995" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>C6</span>';" />
+                </div>
+                <h3>Aboroka corolla 1995</h3>
+                <div class="car-date">22/11/2019</div>
+                <a href="https://www.mediafire.com/file/gyqfsplkztwsl3f/roka_toyota_corolla_beta1995.rar/file" class="btn-sm">Download</a>
+            </div>
+        </div>
+
+        <div class="section-title">Grand Theft Auto <strong>V & IV</strong></div>
+        <div class="cars-grid">
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="gta1.jpg" alt="Aboroka" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>G1</span>';" />
+                </div>
+                <h3>Aboroka Caprice Royale 2016 [Replace]</h3>
+                <div class="car-date">08/05/2019</div>
+                <a href="https://files.gtainside.com/202105/1621787823_Royale%202016.rar" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="gta2.jpg" alt="Aboroka Camry Grande 2021 [replace]" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>G2</span>';" />
+                </div>
+                <h3>Aboroka Camry Grande 2021 [replace]</h3>
+                <div class="car-date">18/10/2020</div>
+                <a href="https://files.gtainside.com/202108/1628768619_toyota%20camry%202021%20grande.rar" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="gta3.jpg" alt="Aboroka Hyundai Sonata 2020 v2 [Replace]" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>G3</span>';" />
+                </div>
+                <h3>Aboroka Hyundai Sonata 2020 v2 [Replace]</h3>
+                <div class="car-date">25/05/2021</div>
+                <a href="https://files.gtainside.com/202106/1624391273_2020%20Hyundai%20Sonata.rar" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="gta4_1.jpg" alt="Aboroka Hyundai Sonata 2020 [Replace]" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>G4</span>';" />
+                </div>
+                <h3>Aboroka Hyundai Sonata 2020 v1 [Replace]</h3>
+                <div class="car-date">13/10/2020</div>
+                <a href="https://files.gtainside.com/202104/1618845635_2020%20Hyundai%20Sonata.rar" class="btn-sm">Download</a>
+            </div>
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="gta4_2.png" alt="Aboroka-TiledStoves Chevrolet Caprice SS 2010" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>G5</span>';" />
+                </div>
+                <h3>Aboroka-TiledStoves Chevrolet Caprice SS 2010</h3>
+                <div class="car-date">17/09/2025</div>
+                <a href="https://files.gtainside.com/202509/1758134695_CapriceSS.rar" class="btn-sm">Download</a>
+            </div>
+        </div>
+
+        <div class="section-title">BeamNG <strong>Maps</strong></div>
+        <div class="cars-grid">
+            <div class="car-item">
+                <div class="car-thumb">
+                    <img src="banban.png" alt="Aboroka Banban" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:2.8rem;color:#4a526b;\'>CS</span>';" />
+                </div>
+                <h3>Aboroka&Meto Banban</h3>
+                <div class="car-date">7/2/2026</div>
+                <a href="https://www.mediafire.com/file/fbg9vp1krf8kl9i/M6ar_BINBAN_Aboroka.rar/file" class="btn-sm">Download</a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="copy">&copy; 2026 <strong>Aboroka Archive</strong> &mdash; all rights reserved</div>
+            <div class="copy">by <strong>Aboroka</strong> <span style="color:#4a4a5a;margin:0 0.3rem;">&bull;</span> copyright</div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const overlay = document.getElementById('entranceOverlay');
+            const enterBtn = document.getElementById('enterBtn');
+
+            enterBtn.addEventListener('click', function() {
+                overlay.classList.add('hidden');
+            });
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay || e.target.closest('.entrance-content')) {
+                    overlay.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
